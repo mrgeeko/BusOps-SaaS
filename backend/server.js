@@ -445,11 +445,10 @@ const authenticateAdmin = (req, res, next) => {
     });
   }
 
-  // Check for operator_admin or super_admin roles
-  // Support multiple field names: role_type, user_type, role
-  const userRole = req.user.role_type || req.user.user_type || req.user.role;
+  // Check for operator_admin or super_admin roles (using role_type after migration 013)
+  const userRole = req.user.role_type;
 
-  if (userRole !== 'operator_admin' && userRole !== 'super_admin' && userRole !== 'admin') {
+  if (userRole !== 'operator_admin' && userRole !== 'super_admin') {
     return res.status(403).json({
       success: false,
       message: 'Access denied. Admin privileges required.',

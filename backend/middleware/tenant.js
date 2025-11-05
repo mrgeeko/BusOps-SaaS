@@ -122,11 +122,11 @@ function enforceOperatorAccess(req, res, next) {
     });
   }
 
-  const userType = req.user.user_type || req.user.role || req.user.role_type;
+  const userType = req.user.role_type;  // Use only role_type after migration
   const requestedOperatorId = parseInt(req.params?.operator_id || req.body?.operator_id || req.operatorId);
 
   // Super admins can access all operators
-  if (userType === 'super_admin' || req.user.role === 'admin') {
+  if (userType === 'super_admin') {
     req.operatorId = requestedOperatorId || req.operatorId;
     return next();
   }
@@ -259,7 +259,7 @@ async function validateSubscription(req, res, next) {
  * Check if user is agent for specific operator
  */
 async function validateAgentAccess(req, res, next) {
-  if (!req.user || req.user.user_type !== 'agent') {
+  if (!req.user || req.user.role_type !== 'agent') {
     return next(); // Not an agent, skip
   }
 
