@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard - Pothik</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #006A4E;
+            --primary-dark: #004d38;
+            --secondary: #DC143C;
+            --accent: #F4A300;
+            --success: #00A86B;
+            --warning: #ff9500;
+            --bg: #ffffff;
+            --bg-secondary: #f8faf9;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 2px 8px rgba(0, 106, 78, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 106, 78, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: linear-gradient(180deg, #006A4E 0%, #004d38 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.8125rem;
+            opacity: 0.7;
+        }
+
+        .agent-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1.5rem 1.5rem 0;
+        }
+
+        .agent-info-name {
+            font-weight: 700;
+            font-size: 0.9375rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .agent-info-code {
+            font-size: 0.8125rem;
+            opacity: 0.7;
+            font-family: 'Courier New', monospace;
+        }
+
+        .agent-info-commission {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .commission-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.125rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0 0;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.5;
+            padding: 0 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.875rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 0.9375rem;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(90deg, rgba(244, 163, 0, 0.3) 0%, transparent 100%);
+            color: white;
+            border-left: 4px solid var(--accent);
+            padding-left: calc(1.5rem - 4px);
+        }
+
+        .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .top-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .page-subtitle {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn {
+            background: var(--bg-secondary);
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 0.625rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Search Form */
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--warning) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            align-self: flex-end;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(244, 163, 0, 0.35);
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9375rem;
+        }
+
+        tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-success {
+            background: rgba(0, 168, 107, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(244, 163, 0, 0.1);
+            color: var(--accent);
+        }
+
+        .badge-danger {
+            background: rgba(220, 20, 60, 0.1);
+            color: var(--secondary);
+        }
+
+        .badge-info {
+            background: rgba(0, 106, 78, 0.1);
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--warning) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(244, 163, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-state-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state-text {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .modal-close:hover {
+            color: var(--secondary);
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .seat {
+            aspect-ratio: 1;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .seat:hover:not(.booked):not(.held) {
+            border-color: var(--accent);
+            background: rgba(244, 163, 0, 0.1);
+        }
+
+        .seat.selected {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .seat.booked {
+            background: var(--border);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+
+        .seat.held {
+            background: rgba(220, 20, 60, 0.1);
+            border-color: var(--secondary);
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">🚌 Pothik</div>
+                <div class="sidebar-subtitle">Agent Portal</div>
+            </div>
+
+            <div class="agent-info" id="agentInfo">
+                <div class="agent-info-name">Loading...</div>
+                <div class="agent-info-code">---</div>
+                <div class="agent-info-commission">
+                    Commission Rate:
+                    <span class="commission-badge">---%</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="book-ticket">
+                        <span class="nav-icon">🎫</span>
+                        <span>Book Ticket</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="#" class="nav-link" data-page="my-bookings">
+                        <span class="nav-icon">📋</span>
+                        <span>My Bookings</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="earnings">
+                        <span class="nav-icon">💰</span>
+                        <span>Earnings</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Account</div>
+                    <a href="#" class="nav-link" data-page="profile">
+                        <span class="nav-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome back! Here's your overview</p>
+                </div>
+                <div class="user-menu">
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="dashboardContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Book Ticket</h2>
+                <button class="modal-close" onclick="closeBookingModal()">×</button>
+            </div>
+            <div id="modalContent">
+                <!-- Modal content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+        let agentToken = localStorage.getItem('agentToken');
+        let agentInfo = JSON.parse(localStorage.getItem('agentInfo') || '{}');
+        let currentPage = 'dashboard';
+        let selectedTrip = null;
+        let selectedSeats = [];
+
+        // Check Authentication
+        if (!agentToken) {
+            window.location.href = 'agent-login.html';
+        }
+
+        // Load Agent Info
+        async function loadAgentInfo() {
+            // Use agent info from localStorage (set during login)
+            if (agentInfo && agentInfo.full_name) {
+                document.getElementById('agentInfo').innerHTML = `
+                    <div class="agent-info-name">${agentInfo.full_name}</div>
+                    <div class="agent-info-code">${agentInfo.agent_code}</div>
+                    <div class="agent-info-commission">
+                        Commission Rate:
+                        <span class="commission-badge">${agentInfo.commission_rate}%</span>
+                    </div>
+                `;
+            }
+        }
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('data-page');
+                navigateTo(page);
+            });
+        });
+
+        function navigateTo(page) {
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === page) {
+                    link.classList.add('active');
+                }
+            });
+
+            currentPage = page;
+
+            // Update page title
+            const pageTitles = {
+                'dashboard': 'Dashboard',
+                'book-ticket': 'Book Ticket',
+                'my-bookings': 'My Bookings',
+                'earnings': 'Earnings',
+                'profile': 'Profile'
+            };
+
+            const pageSubtitles = {
+                'dashboard': 'Welcome back! Here\'s your overview',
+                'book-ticket': 'Search and book tickets for your customers',
+                'my-bookings': 'View all your bookings',
+                'earnings': 'Track your commission earnings',
+                'profile': 'Manage your account settings'
+            };
+
+            document.querySelector('.page-title').textContent = pageTitles[page] || page;
+            document.querySelector('.page-subtitle').textContent = pageSubtitles[page] || '';
+
+            // Load page content
+            switch(page) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'book-ticket':
+                    loadBookTicketPage();
+                    break;
+                case 'my-bookings':
+                    loadMyBookingsPage();
+                    break;
+                case 'earnings':
+                    loadEarningsPage();
+                    break;
+                case 'profile':
+                    showComingSoon();
+                    break;
+                default:
+                    showComingSoon();
+            }
+        }
+
+        // Load Dashboard
+        async function loadDashboard() {
+            const content = document.getElementById('dashboardContent');
+            content.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalBookings">--</div>
+                                <div class="stat-label">Total Bookings</div>
+                            </div>
+                            <div class="stat-icon" style="background: rgba(0, 106, 78, 0.1);">📋</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalCommission">--</div>
+                                <div class="stat-label">Total Commission</div>
+                            </div>
+                            <div class="stat-icon" style="background: rgba(244, 163, 0, 0.1);">💰</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="thisMonth">--</div>
+                                <div class="stat-label">This Month</div>
+                            </div>
+                            <div class="stat-icon" style="background: rgba(0, 168, 107, 0.1);">📈</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Bookings</h2>
+                        <button class="btn btn-primary" onclick="navigateTo('book-ticket')">
+                            + New Booking
+                        </button>
+                    </div>
+                    <div id="recentBookingsContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading your dashboard...</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            try {
+                const headers = {
+                    'Authorization': `Bearer ${agentToken}`
+                };
+
+                const response = await fetch(`${API_BASE_URL}/agents/dashboard`, { headers });
+                const data = await response.json();
+
+                if (data.success && data.dashboard) {
+                    // Update stats from dashboard.stats
+                    const stats = data.dashboard.stats || {};
+                    const balance = data.dashboard.balance || {};
+
+                    document.getElementById('totalBookings').textContent = stats.total_bookings || '0';
+                    document.getElementById('totalCommission').textContent = `৳${parseFloat(balance.current_balance || 0).toFixed(2)}`;
+                    document.getElementById('thisMonth').textContent = `৳${parseFloat(stats.commission_this_month || 0).toFixed(2)}`;
+
+                    // Render recent bookings from dashboard.recent_bookings
+                    renderRecentBookings(data.dashboard.recent_bookings || []);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                document.getElementById('recentBookingsContainer').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <div class="empty-state-title">Failed to load dashboard</div>
+                        <div class="empty-state-text">Please refresh the page and try again</div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderRecentBookings(bookings) {
+            const container = document.getElementById('recentBookingsContainer');
+
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🎫</div>
+                        <div class="empty-state-title">No bookings yet</div>
+                        <div class="empty-state-text">Start by booking your first ticket</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Passenger</th>
+                                <th>Route</th>
+                                <th>Date</th>
+                                <th>Seats</th>
+                                <th>Amount</th>
+                                <th>Commission</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${bookings.map(booking => `
+                                <tr>
+                                    <td><strong>${booking.booking_reference}</strong></td>
+                                    <td>${booking.passenger_name}</td>
+                                    <td>${booking.origin} → ${booking.destination}</td>
+                                    <td>${formatDate(booking.departure_date)}</td>
+                                    <td>${booking.seat_numbers}</td>
+                                    <td><strong>৳${parseFloat(booking.total_price).toFixed(2)}</strong></td>
+                                    <td><strong style="color: var(--accent);">৳${parseFloat(booking.agent_commission || 0).toFixed(2)}</strong></td>
+                                    <td><span class="badge badge-${getBadgeClass(booking.status)}">${booking.status}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Load Book Ticket Page
+        async function loadBookTicketPage() {
+            const content = document.getElementById('dashboardContent');
+            content.innerHTML = `
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Search Available Trips</h2>
+                    </div>
+                    <form class="search-form" id="searchForm">
+                        <div class="form-group">
+                            <label class="form-label">Origin</label>
+                            <input type="text" class="form-input" id="origin" placeholder="From" value="Dhaka" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Destination</label>
+                            <input type="text" class="form-input" id="destination" placeholder="To" value="Chittagong" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-input" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="search-btn">🔍 Search Trips</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="searchResultsContainer"></div>
+            `;
+
+            // Set default date to today
+            document.getElementById('date').valueAsDate = new Date();
+
+            // Handle search form
+            document.getElementById('searchForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                searchTrips();
+            });
+        }
+
+        async function searchTrips() {
+            const origin = document.getElementById('origin').value;
+            const destination = document.getElementById('destination').value;
+            const date = document.getElementById('date').value;
+
+            const container = document.getElementById('searchResultsContainer');
+            container.innerHTML = `
+                <div class="card">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Searching available trips...</p>
+                    </div>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/trips/search?origin=${origin}&destination=${destination}&date=${date}`);
+                const data = await response.json();
+
+                if (data.success && data.trips) {
+                    renderSearchResults(data.trips);
+                } else {
+                    container.innerHTML = `
+                        <div class="card">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">🔍</div>
+                                <div class="empty-state-title">No trips found</div>
+                                <div class="empty-state-text">Try searching with different criteria</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error searching trips:', error);
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">⚠️</div>
+                            <div class="empty-state-title">Search failed</div>
+                            <div class="empty-state-text">Please try again</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderSearchResults(trips) {
+            const container = document.getElementById('searchResultsContainer');
+
+            container.innerHTML = `
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Available Trips (${trips.length})</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Route</th>
+                                    <th>Departure</th>
+                                    <th>Arrival</th>
+                                    <th>Bus Number</th>
+                                    <th>Available Seats</th>
+                                    <th>Price</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${trips.map(trip => `
+                                    <tr>
+                                        <td><strong>${trip.origin} → ${trip.destination}</strong></td>
+                                        <td>${formatDateTime(trip.departure_time)}</td>
+                                        <td>${formatDateTime(trip.arrival_time)}</td>
+                                        <td>${trip.bus_number}</td>
+                                        <td><span class="badge badge-${trip.available_seats > 10 ? 'success' : 'warning'}">${trip.available_seats} seats</span></td>
+                                        <td><strong>৳${parseFloat(trip.base_price).toFixed(2)}</strong></td>
+                                        <td>
+                                            <button class="btn btn-primary" onclick="openBookingModal(${trip.id})">
+                                                Book Now
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Booking Modal
+        async function openBookingModal(tripId) {
+            selectedTrip = tripId;
+            selectedSeats = [];
+
+            const modal = document.getElementById('bookingModal');
+            const modalContent = document.getElementById('modalContent');
+
+            modal.classList.add('active');
+            modalContent.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading seat layout...</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/trips/${tripId}/seats`);
+                const data = await response.json();
+
+                if (data.success) {
+                    renderBookingForm(data.seats);
+                }
+            } catch (error) {
+                console.error('Error loading seats:', error);
+                modalContent.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <div class="empty-state-title">Failed to load seats</div>
+                        <div class="empty-state-text">Please try again</div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderBookingForm(seats) {
+            const modalContent = document.getElementById('modalContent');
+
+            modalContent.innerHTML = `
+                <div class="form-group">
+                    <label class="form-label">Select Seats</label>
+                    <div class="seat-grid" id="seatGrid">
+                        ${seats.map(seat => `
+                            <div class="seat ${seat.status !== 'available' ? seat.status : ''}"
+                                 data-seat-id="${seat.id}"
+                                 data-seat-number="${seat.seat_number}"
+                                 onclick="toggleSeat(${seat.id}, '${seat.seat_number}', '${seat.status}')">
+                                ${seat.seat_number}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary);">
+                        <span style="color: var(--accent);">⬛</span> Selected
+                        <span style="margin-left: 1rem; color: var(--text-secondary);">⬛</span> Booked
+                        <span style="margin-left: 1rem; color: var(--secondary);">⬛</span> Held
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Passenger Name</label>
+                    <input type="text" class="form-input" id="passengerName" placeholder="Enter passenger name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Passenger Phone</label>
+                    <input type="tel" class="form-input" id="passengerPhone" placeholder="+880..." required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-select" id="paymentMethod">
+                        <option value="cash">Cash</option>
+                        <option value="bkash">bKash</option>
+                        <option value="nagad">Nagad</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Selected Seats:</span>
+                        <strong id="selectedSeatsDisplay">None</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Your Commission:</span>
+                        <strong style="color: var(--accent);" id="commissionDisplay">৳0.00</strong>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="confirmBooking()">
+                    Confirm Booking
+                </button>
+            `;
+        }
+
+        function toggleSeat(seatId, seatNumber, status) {
+            if (status !== 'available') return;
+
+            const seatElement = document.querySelector(`[data-seat-id="${seatId}"]`);
+
+            if (selectedSeats.includes(seatId)) {
+                selectedSeats = selectedSeats.filter(id => id !== seatId);
+                seatElement.classList.remove('selected');
+            } else {
+                selectedSeats.push(seatId);
+                seatElement.classList.add('selected');
+            }
+
+            updateBookingSummary();
+        }
+
+        function updateBookingSummary() {
+            const selectedSeatsDisplay = document.getElementById('selectedSeatsDisplay');
+            const commissionDisplay = document.getElementById('commissionDisplay');
+
+            if (selectedSeats.length === 0) {
+                selectedSeatsDisplay.textContent = 'None';
+                commissionDisplay.textContent = '৳0.00';
+            } else {
+                const seatNumbers = selectedSeats.map(id => {
+                    return document.querySelector(`[data-seat-id="${id}"]`).getAttribute('data-seat-number');
+                });
+                selectedSeatsDisplay.textContent = seatNumbers.join(', ');
+
+                // Estimate commission (assuming base price of 650 BDT per seat)
+                const estimatedCommission = (650 * selectedSeats.length * parseFloat(agentInfo.commission_rate)) / 100;
+                commissionDisplay.textContent = `৳${estimatedCommission.toFixed(2)}`;
+            }
+        }
+
+        async function confirmBooking() {
+            if (selectedSeats.length === 0) {
+                alert('Please select at least one seat');
+                return;
+            }
+
+            const passengerName = document.getElementById('passengerName').value;
+            const passengerPhone = document.getElementById('passengerPhone').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+
+            if (!passengerName || !passengerPhone) {
+                alert('Please fill in all passenger details');
+                return;
+            }
+
+            try {
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${agentToken}`
+                };
+
+                const response = await fetch(`${API_BASE_URL}/agents/bookings`, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({
+                        trip_id: selectedTrip,
+                        seat_ids: selectedSeats,
+                        passenger_name: passengerName,
+                        passenger_phone: passengerPhone,
+                        payment_method: paymentMethod
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert(`Booking successful!\nReference: ${data.booking.booking_reference}\nCommission: ৳${data.booking.agent_commission}`);
+                    closeBookingModal();
+                    loadDashboard();
+                } else {
+                    alert('Booking failed: ' + (data.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error creating booking:', error);
+                alert('Booking failed. Please try again.');
+            }
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            selectedTrip = null;
+            selectedSeats = [];
+        }
+
+        // Load My Bookings
+        async function loadMyBookingsPage() {
+            const content = document.getElementById('dashboardContent');
+            content.innerHTML = `
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">All My Bookings</h2>
+                    </div>
+                    <div id="myBookingsContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading your bookings...</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            try {
+                const headers = {
+                    'Authorization': `Bearer ${agentToken}`
+                };
+
+                const response = await fetch(`${API_BASE_URL}/agents/dashboard`, { headers });
+                const data = await response.json();
+
+                if (data.success && data.dashboard) {
+                    renderAllBookings(data.dashboard.recent_bookings || []);
+                }
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+            }
+        }
+
+        function renderAllBookings(bookings) {
+            const container = document.getElementById('myBookingsContainer');
+
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <div class="empty-state-title">No bookings yet</div>
+                        <div class="empty-state-text">Start booking tickets for your customers</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Passenger</th>
+                                <th>Phone</th>
+                                <th>Route</th>
+                                <th>Date</th>
+                                <th>Seats</th>
+                                <th>Amount</th>
+                                <th>Commission</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${bookings.map(booking => `
+                                <tr>
+                                    <td><strong>${booking.booking_reference}</strong></td>
+                                    <td>${booking.passenger_name}</td>
+                                    <td>${booking.passenger_phone || 'N/A'}</td>
+                                    <td>${booking.origin} → ${booking.destination}</td>
+                                    <td>${formatDate(booking.departure_date)}</td>
+                                    <td>${booking.seat_numbers}</td>
+                                    <td><strong>৳${parseFloat(booking.total_price).toFixed(2)}</strong></td>
+                                    <td><strong style="color: var(--accent);">৳${parseFloat(booking.agent_commission || 0).toFixed(2)}</strong></td>
+                                    <td><span class="badge badge-${getBadgeClass(booking.status)}">${booking.status}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Load Earnings Page
+        function loadEarningsPage() {
+            const content = document.getElementById('dashboardContent');
+            content.innerHTML = `
+                <div class="empty-state" style="margin-top: 4rem;">
+                    <div class="empty-state-icon">🚧</div>
+                    <div class="empty-state-title">Coming Soon</div>
+                    <div class="empty-state-text">Detailed earnings reports and analytics</div>
+                </div>
+            `;
+        }
+
+        // Show Coming Soon
+        function showComingSoon() {
+            const content = document.getElementById('dashboardContent');
+            content.innerHTML = `
+                <div class="empty-state" style="margin-top: 4rem;">
+                    <div class="empty-state-icon">🚧</div>
+                    <div class="empty-state-title">Coming Soon</div>
+                    <div class="empty-state-text">This feature is under development</div>
+                </div>
+            `;
+        }
+
+        // Utility Functions
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function formatDateTime(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function getBadgeClass(status) {
+            const statusMap = {
+                'confirmed': 'success',
+                'pending': 'warning',
+                'cancelled': 'danger',
+                'completed': 'info'
+            };
+            return statusMap[status] || 'info';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('agentToken');
+                localStorage.removeItem('agentInfo');
+                window.location.href = 'agent-login.html';
+            }
+        }
+
+        // Initialize
+        loadAgentInfo();
+        loadDashboard();
+    </script>
+</body>
+</html>

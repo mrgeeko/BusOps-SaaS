@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Bus Ticket - Pothik</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #006A4E;
+            --primary-dark: #004d38;
+            --secondary: #DC143C;
+            --accent: #F4A300;
+            --success: #00A86B;
+            --bg: #ffffff;
+            --bg-secondary: #f8faf9;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 2px 8px rgba(0, 106, 78, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 106, 78, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f5f1 0%, #f0fdf4 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Section */
+        .search-section {
+            max-width: 1200px;
+            margin: -3rem auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .search-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-input,
+        .form-select {
+            padding: 0.875rem 1.125rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: var(--bg-secondary);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 106, 78, 0.25);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 106, 78, 0.35);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Results */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .results-title {
+            font-size: 1.875rem;
+            font-weight: 900;
+            color: var(--text);
+        }
+
+        .results-count {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        /* Trip Card */
+        .trip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .trip-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px dashed var(--border);
+        }
+
+        .trip-location {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trip-time {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .trip-city {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .trip-duration {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .trip-duration-time {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .trip-arrow {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .trip-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .trip-info {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .trip-info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trip-info-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .trip-info-value {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .trip-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .trip-price-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .select-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .select-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 106, 78, 0.35);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-success {
+            background: rgba(0, 168, 107, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(244, 163, 0, 0.1);
+            color: var(--accent);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-state-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .empty-state-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 1.875rem;
+            font-weight: 900;
+            color: var(--text);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--secondary);
+        }
+
+        .seat-selection {
+            margin: 2rem 0;
+        }
+
+        .seat-legend {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .legend-box {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
+
+        .seat {
+            aspect-ratio: 1;
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .seat:hover:not(.booked):not(.held) {
+            border-color: var(--primary);
+            background: rgba(0, 106, 78, 0.05);
+            transform: scale(1.05);
+        }
+
+        .seat.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .seat.booked {
+            background: var(--border);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .seat.held {
+            background: rgba(220, 20, 60, 0.1);
+            border-color: var(--secondary);
+            cursor: not-allowed;
+        }
+
+        .passenger-form {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .booking-summary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .summary-label {
+            font-size: 0.9375rem;
+            opacity: 0.9;
+        }
+
+        .summary-value {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--success) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            padding: 1.25rem 2rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 168, 107, 0.3);
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 168, 107, 0.4);
+        }
+
+        .confirm-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Success Modal */
+        .success-content {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .booking-details {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.875rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .trip-header {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .trip-duration {
+                display: none;
+            }
+
+            .trip-footer {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">🚌 Pothik</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#" onclick="window.location.reload()">Book Ticket</a>
+                <a href="demo.html">Demo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1 class="hero-title">Book Your Bus Ticket</h1>
+        <p class="hero-subtitle">Find and book the best bus tickets across Bangladesh</p>
+    </section>
+
+    <!-- Search -->
+    <section class="search-section">
+        <div class="search-card">
+            <form class="search-form" id="searchForm">
+                <div class="form-group">
+                    <label class="form-label">From</label>
+                    <input type="text" class="form-input" id="origin" placeholder="Origin city" value="Dhaka" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">To</label>
+                    <input type="text" class="form-input" id="destination" placeholder="Destination city" value="Chittagong" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-input" id="date" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="search-btn">🔍 Search Buses</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="container">
+        <div id="resultsContainer">
+            <!-- Results will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content" id="modalContent">
+            <!-- Modal content will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+        let selectedTrip = null;
+        let selectedSeats = [];
+        let tripPrice = 0;
+
+        // Set default date to today
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Handle search form
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            searchTrips();
+        });
+
+        // Search for trips
+        async function searchTrips() {
+            const origin = document.getElementById('origin').value;
+            const destination = document.getElementById('destination').value;
+            const date = document.getElementById('date').value;
+
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p style="color: var(--text-secondary); font-weight: 600;">Searching available trips...</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/trips/search?origin=${origin}&destination=${destination}&date=${date}`);
+                const data = await response.json();
+
+                if (data.success && data.trips && data.trips.length > 0) {
+                    renderTrips(data.trips);
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🔍</div>
+                            <div class="empty-state-title">No trips found</div>
+                            <div class="empty-state-text">Try searching with different dates or locations</div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error searching trips:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <div class="empty-state-title">Search failed</div>
+                        <div class="empty-state-text">Please try again</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Render trips
+        function renderTrips(trips) {
+            const container = document.getElementById('resultsContainer');
+
+            container.innerHTML = `
+                <div class="results-header">
+                    <h2 class="results-title">Available Trips</h2>
+                    <span class="results-count">${trips.length} ${trips.length === 1 ? 'trip' : 'trips'} found</span>
+                </div>
+                ${trips.map(trip => `
+                    <div class="trip-card">
+                        <div class="trip-header">
+                            <div class="trip-location">
+                                <div class="trip-time">${formatTime(trip.departure_time)}</div>
+                                <div class="trip-city">${trip.origin}</div>
+                            </div>
+                            <div class="trip-duration">
+                                <div class="trip-duration-time">${calculateDuration(trip.departure_time, trip.arrival_time)}</div>
+                                <div class="trip-arrow">→</div>
+                            </div>
+                            <div class="trip-location">
+                                <div class="trip-time">${formatTime(trip.arrival_time)}</div>
+                                <div class="trip-city">${trip.destination}</div>
+                            </div>
+                        </div>
+                        <div class="trip-footer">
+                            <div class="trip-info">
+                                <div class="trip-info-item">
+                                    <div class="trip-info-label">Bus Number</div>
+                                    <div class="trip-info-value">${trip.bus_number}</div>
+                                </div>
+                                <div class="trip-info-item">
+                                    <div class="trip-info-label">Available Seats</div>
+                                    <div class="trip-info-value">
+                                        <span class="badge badge-${trip.available_seats > 10 ? 'success' : 'warning'}">
+                                            ${trip.available_seats} seats
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="trip-info-item">
+                                    <div class="trip-info-label">Date</div>
+                                    <div class="trip-info-value">${formatDate(trip.departure_date)}</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 2rem;">
+                                <div style="text-align: right;">
+                                    <div class="trip-price">৳${parseFloat(trip.base_price).toFixed(2)}</div>
+                                    <div class="trip-price-label">per seat</div>
+                                </div>
+                                <button class="select-btn" onclick="openBookingModal(${trip.id}, ${trip.base_price}, '${trip.origin}', '${trip.destination}', '${trip.departure_time}', '${trip.bus_number}')">
+                                    Select Seats
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Open booking modal
+        async function openBookingModal(tripId, price, origin, destination, departureTime, busNumber) {
+            selectedTrip = {
+                id: tripId,
+                price: price,
+                origin: origin,
+                destination: destination,
+                departure_time: departureTime,
+                bus_number: busNumber
+            };
+            selectedSeats = [];
+            tripPrice = price;
+
+            const modal = document.getElementById('bookingModal');
+            const modalContent = document.getElementById('modalContent');
+
+            modal.classList.add('active');
+            modalContent.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p style="color: var(--text-secondary); font-weight: 600;">Loading seat layout...</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/trips/${tripId}/seats`);
+                const data = await response.json();
+
+                if (data.success) {
+                    renderBookingModal(data.seats);
+                }
+            } catch (error) {
+                console.error('Error loading seats:', error);
+                modalContent.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <div class="empty-state-title">Failed to load seats</div>
+                        <div class="empty-state-text">Please try again</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Render booking modal
+        function renderBookingModal(seats) {
+            const modalContent = document.getElementById('modalContent');
+
+            modalContent.innerHTML = `
+                <div class="modal-header">
+                    <div>
+                        <h2 class="modal-title">Select Your Seats</h2>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                            ${selectedTrip.origin} → ${selectedTrip.destination} | ${selectedTrip.bus_number}
+                        </p>
+                    </div>
+                    <button class="modal-close" onclick="closeBookingModal()">×</button>
+                </div>
+
+                <div class="seat-selection">
+                    <div class="seat-legend">
+                        <div class="legend-item">
+                            <div class="legend-box" style="border: 3px solid var(--border); background: white;"></div>
+                            <span>Available</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: var(--primary);"></div>
+                            <span>Selected</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: var(--border); opacity: 0.5;"></div>
+                            <span>Booked</span>
+                        </div>
+                    </div>
+
+                    <div class="seat-grid">
+                        ${seats.map(seat => `
+                            <div class="seat ${seat.status !== 'available' ? seat.status : ''}"
+                                 data-seat-id="${seat.id}"
+                                 data-seat-number="${seat.seat_number}"
+                                 onclick="toggleSeat(${seat.id}, '${seat.seat_number}', '${seat.status}')">
+                                ${seat.seat_number}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="passenger-form">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1.5rem;">Passenger Details</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" id="passengerName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" id="passengerPhone" placeholder="+880..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email (Optional)</label>
+                            <input type="email" class="form-input" id="passengerEmail" placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Payment Method</label>
+                            <select class="form-select" id="paymentMethod">
+                                <option value="bkash">bKash</option>
+                                <option value="nagad">Nagad</option>
+                                <option value="cash">Cash at Counter</option>
+                                <option value="card">Credit/Debit Card</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-summary">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem;">Booking Summary</h3>
+                    <div class="summary-row">
+                        <span class="summary-label">Selected Seats:</span>
+                        <span class="summary-value" id="selectedSeatsDisplay">None</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Price per Seat:</span>
+                        <span class="summary-value">৳${parseFloat(tripPrice).toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Total Amount:</span>
+                        <span class="summary-value summary-total" id="totalAmount">৳0.00</span>
+                    </div>
+                </div>
+
+                <button class="confirm-btn" id="confirmBtn" onclick="confirmBooking()" disabled>
+                    Confirm Booking
+                </button>
+            `;
+        }
+
+        // Toggle seat selection
+        function toggleSeat(seatId, seatNumber, status) {
+            if (status !== 'available') return;
+
+            const seatElement = document.querySelector(`[data-seat-id="${seatId}"]`);
+
+            if (selectedSeats.some(seat => seat.id === seatId)) {
+                selectedSeats = selectedSeats.filter(seat => seat.id !== seatId);
+                seatElement.classList.remove('selected');
+            } else {
+                selectedSeats.push({ id: seatId, number: seatNumber });
+                seatElement.classList.add('selected');
+            }
+
+            updateBookingSummary();
+        }
+
+        // Update booking summary
+        function updateBookingSummary() {
+            const selectedSeatsDisplay = document.getElementById('selectedSeatsDisplay');
+            const totalAmount = document.getElementById('totalAmount');
+            const confirmBtn = document.getElementById('confirmBtn');
+
+            if (selectedSeats.length === 0) {
+                selectedSeatsDisplay.textContent = 'None';
+                totalAmount.textContent = '৳0.00';
+                confirmBtn.disabled = true;
+            } else {
+                const seatNumbers = selectedSeats.map(seat => seat.number).join(', ');
+                selectedSeatsDisplay.textContent = seatNumbers;
+
+                const total = tripPrice * selectedSeats.length;
+                totalAmount.textContent = `৳${total.toFixed(2)}`;
+
+                confirmBtn.disabled = false;
+            }
+        }
+
+        // Confirm booking
+        async function confirmBooking() {
+            if (selectedSeats.length === 0) {
+                alert('Please select at least one seat');
+                return;
+            }
+
+            const passengerName = document.getElementById('passengerName').value;
+            const passengerPhone = document.getElementById('passengerPhone').value;
+            const passengerEmail = document.getElementById('passengerEmail').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+
+            if (!passengerName || !passengerPhone) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const confirmBtn = document.getElementById('confirmBtn');
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = '<span class="spinner" style="width: 20px; height: 20px; margin: 0 auto;"></span>';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/bookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        trip_id: selectedTrip.id,
+                        seat_ids: selectedSeats.map(seat => seat.id),
+                        passenger_name: passengerName,
+                        passenger_phone: passengerPhone,
+                        passenger_email: passengerEmail,
+                        payment_method: paymentMethod
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showSuccessModal(data.booking);
+                } else {
+                    alert('Booking failed: ' + (data.message || 'Unknown error'));
+                    confirmBtn.disabled = false;
+                    confirmBtn.textContent = 'Confirm Booking';
+                }
+            } catch (error) {
+                console.error('Error creating booking:', error);
+                alert('Booking failed. Please try again.');
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = 'Confirm Booking';
+            }
+        }
+
+        // Show success modal
+        function showSuccessModal(booking) {
+            const modalContent = document.getElementById('modalContent');
+
+            modalContent.innerHTML = `
+                <div class="success-content">
+                    <div class="success-icon">✅</div>
+                    <h2 class="success-title">Booking Confirmed!</h2>
+                    <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                        Your bus ticket has been successfully booked
+                    </p>
+
+                    <div class="booking-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Booking Reference:</span>
+                            <span class="detail-value" style="font-size: 1.125rem; color: var(--primary);">${booking.booking_reference}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Passenger Name:</span>
+                            <span class="detail-value">${booking.passenger_name}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Route:</span>
+                            <span class="detail-value">${selectedTrip.origin} → ${selectedTrip.destination}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Departure:</span>
+                            <span class="detail-value">${formatDateTime(selectedTrip.departure_time)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Bus Number:</span>
+                            <span class="detail-value">${selectedTrip.bus_number}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Seat Numbers:</span>
+                            <span class="detail-value">${selectedSeats.map(s => s.number).join(', ')}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Total Amount:</span>
+                            <span class="detail-value" style="font-size: 1.25rem; color: var(--primary);">৳${booking.total_price}</span>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 1.5rem 0;">
+                        A confirmation message has been sent to your phone number.
+                        Please show this booking reference at the counter.
+                    </p>
+
+                    <button class="confirm-btn" onclick="closeBookingModal(); window.location.reload();">
+                        Book Another Ticket
+                    </button>
+                </div>
+            `;
+        }
+
+        // Close modal
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            selectedTrip = null;
+            selectedSeats = [];
+        }
+
+        // Utility functions
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+
+        function calculateDuration(departure, arrival) {
+            const dept = new Date(departure);
+            const arrv = new Date(arrival);
+            const diff = arrv - dept;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            return `${hours}h ${minutes}m`;
+        }
+
+        // Auto-search on page load with default values
+        window.addEventListener('DOMContentLoaded', function() {
+            searchTrips();
+        });
+    </script>
+</body>
+</html>

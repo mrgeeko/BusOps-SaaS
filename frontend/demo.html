@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pothik - Interactive Demo</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Experience Pothik in action - Choose your perspective: Bus Operator, Booking Agent, or Passenger">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #006A4E;
+            --primary-dark: #004d38;
+            --secondary: #DC143C;
+            --accent: #F4A300;
+            --success: #00A86B;
+            --bg: #ffffff;
+            --bg-secondary: #f8faf9;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 2px 8px rgba(0, 106, 78, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 106, 78, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f5f1 0%, #f0fdf4 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-button:hover {
+            color: var(--primary);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #fbbf24 100%);
+            color: white;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(244, 163, 0, 0.3);
+        }
+
+        .perspectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .perspective-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+            animation-fill-mode: both;
+        }
+
+        .perspective-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .perspective-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .perspective-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .perspective-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .perspective-card:hover::before {
+            opacity: 1;
+        }
+
+        .perspective-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .perspective-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .perspective-card h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .perspective-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .perspective-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .perspective-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .perspective-features li:last-child {
+            border-bottom: none;
+        }
+
+        .perspective-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 106, 78, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 106, 78, 0.35);
+        }
+
+        .demo-info {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            animation: fadeIn 0.6s ease 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .demo-info h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .demo-info ul {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .demo-info li {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .demo-info li::before {
+            content: "💡";
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .credentials {
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid var(--accent);
+        }
+
+        .credentials h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .credential-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .credential-value {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .coming-soon {
+            position: relative;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .coming-soon-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.3);
+        }
+
+        .footer-note {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease 0.5s both;
+        }
+
+        .footer-note strong {
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1.1rem;
+            }
+
+            .perspectives-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .perspective-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="header">
+            <a href="index.html" class="back-button">← Back to Home</a>
+            <div class="logo">🚌 Pothik</div>
+            <div class="badge">INTERACTIVE DEMO</div>
+            <h1>Experience Pothik in Action</h1>
+            <p>Choose your perspective and explore the platform's features with pre-loaded demo data</p>
+        </div>
+
+        <div class="demo-info">
+            <h3>🎯 What to Expect</h3>
+            <ul>
+                <li>
+                    <div>
+                        <strong>Real Interface</strong><br>
+                        <span style="color: var(--text-secondary);">Experience the actual admin and agent dashboards with realistic data</span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Pre-Loaded Demo Data</strong><br>
+                        <span style="color: var(--text-secondary);">Green Line Paribahan with 20 routes, 50 trips, and active bookings</span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>Full Functionality</strong><br>
+                        <span style="color: var(--text-secondary);">Create routes, manage trips, process bookings, and track revenue</span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <strong>No Registration Required</strong><br>
+                        <span style="color: var(--text-secondary);">Use demo credentials to login instantly and explore all features</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="perspectives-grid">
+            <!-- Operator Admin Demo -->
+            <div class="perspective-card" onclick="window.location.href='admin-login.html'">
+                <span class="perspective-icon">👨‍💼</span>
+                <h2>Bus Operator Admin</h2>
+                <p>Manage your entire bus operation from a powerful dashboard</p>
+
+                <ul class="perspective-features">
+                    <li>View revenue analytics</li>
+                    <li>Manage routes & schedules</li>
+                    <li>Create & assign trips</li>
+                    <li>Approve booking agents</li>
+                    <li>Track real-time bookings</li>
+                    <li>Generate reports</li>
+                </ul>
+
+                <div class="credentials">
+                    <h4>🔑 Demo Credentials</h4>
+                    <div class="credential-item">
+                        <span class="credential-label">Email:</span>
+                        <span class="credential-value">admin@busops.com</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-label">Password:</span>
+                        <span class="credential-value">admin123</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-label">Operator:</span>
+                        <span class="credential-value">Demo Bus Operator</span>
+                    </div>
+                </div>
+
+                <a href="admin-login.html" class="btn btn-primary">Launch Admin Demo</a>
+            </div>
+
+            <!-- Agent Demo -->
+            <div class="perspective-card" onclick="window.location.href='agent-login.html'">
+                <span class="perspective-icon">🤝</span>
+                <h2>Booking Agent</h2>
+                <p>Book tickets for customers and earn commissions</p>
+
+                <ul class="perspective-features">
+                    <li>Search available trips</li>
+                    <li>Interactive seat selection</li>
+                    <li>Multi-seat group bookings</li>
+                    <li>Track commission earnings</li>
+                    <li>View booking history</li>
+                    <li>Print tickets instantly</li>
+                </ul>
+
+                <div class="credentials">
+                    <h4>🔑 Demo Credentials</h4>
+                    <div class="credential-item">
+                        <span class="credential-label">Email:</span>
+                        <span class="credential-value">kamal@agentnetwork.com</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-label">Password:</span>
+                        <span class="credential-value">agent123</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-label">Commission:</span>
+                        <span class="credential-value">3% per booking</span>
+                    </div>
+                </div>
+
+                <a href="agent-login.html" class="btn btn-primary">Launch Agent Demo</a>
+            </div>
+
+            <!-- Passenger Demo -->
+            <div class="perspective-card" onclick="window.location.href='passenger-booking.html'">
+                <span class="perspective-icon">🧳</span>
+                <h2>Passenger</h2>
+                <p>Book your bus tickets online with ease</p>
+
+                <ul class="perspective-features">
+                    <li>Search trips by route & date</li>
+                    <li>Compare operators & prices</li>
+                    <li>Visual seat map selection</li>
+                    <li>Secure online payment</li>
+                    <li>Digital ticket with QR code</li>
+                    <li>SMS & email confirmations</li>
+                </ul>
+
+                <div class="credentials">
+                    <h4>🔑 Demo Access</h4>
+                    <div class="credential-item">
+                        <span class="credential-label">Mode:</span>
+                        <span class="credential-value">Guest Checkout (No Login)</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-label">Payment:</span>
+                        <span class="credential-value">All Methods Available</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-label">Sample Route:</span>
+                        <span class="credential-value">Dhaka → Chittagong</span>
+                    </div>
+                </div>
+
+                <a href="passenger-booking.html" class="btn btn-primary">Start Booking</a>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <strong>Note:</strong> This is a demo environment with sample data. All bookings, payments, and operations are simulated.
+            Real data and transactions are processed separately on the production platform.
+            <br><br>
+            <strong>Ready to explore?</strong> Click on any of the three perspectives above to start your interactive demo experience!
+            <br><br>
+            <a href="index.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // Add click tracking
+        document.querySelectorAll('.perspective-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const perspective = this.querySelector('h2').textContent;
+                console.log(`Clicked: ${perspective}`);
+
+                // Future: Track with analytics
+                // gtag('event', 'demo_perspective_click', {
+                //     perspective: perspective
+                // });
+            });
+        });
+
+        // Animate cards on load
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.perspective-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

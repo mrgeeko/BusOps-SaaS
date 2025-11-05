@@ -1,0 +1,8 @@
+{
+  "origin": "Dhaka",
+  "destination": "Barishal",
+  "distance_km": 200,
+  "duration_hours": 4.5,
+  "base_price": 700,
+  "stops": ["Faridpur", "Madaripur"]
+}

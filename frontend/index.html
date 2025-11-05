@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pothik (পথিক) - Bangladesh's Leading Bus Management Platform</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Transform your bus operations with Pothik - Bangladesh's leading SaaS platform for bus operators. Automate bookings, track revenue, and grow your business.">
+    <meta name="keywords" content="bus management, bus booking system, Bangladesh transport, bus operator software, Pothik, পথিক">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#006A4E">
+    <meta name="apple-mobile-web-app-title" content="Pothik">
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== CSS RESET & ROOT ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Bangladesh-Inspired Colors */
+            --primary: #006A4E;        /* Bangladesh Green */
+            --primary-dark: #004d38;   /* Darker Green */
+            --secondary: #DC143C;      /* Deep Red (action) */
+            --accent: #F4A300;         /* Warm Gold */
+            --success: #00A86B;        /* Jade Green */
+            --bg: #ffffff;             /* White background */
+            --bg-secondary: #f8faf9;   /* Light green tint */
+            --text: #1e293b;           /* Dark gray */
+            --text-secondary: #64748b; /* Medium gray */
+            --border: #e2e8f0;         /* Light gray */
+            --shadow: 0 2px 8px rgba(0, 106, 78, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 106, 78, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: var(--bg);
+            transition: font-family 0.3s;
+        }
+
+        body.bn {
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .lang-toggle {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-toggle:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 106, 78, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 106, 78, 0.35);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            box-shadow: 0 2px 8px rgba(220, 20, 60, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-demo {
+            background: linear-gradient(135deg, var(--accent) 0%, #fbbf24 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(244, 163, 0, 0.25);
+        }
+
+        .btn-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(244, 163, 0, 0.35);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            margin-top: 80px;
+            padding: 8rem 2rem 6rem;
+            background: linear-gradient(135deg, #e8f5f1 0%, #f0fdf4 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 106, 78, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #fbbf24 100%);
+            color: white;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(244, 163, 0, 0.3);
+        }
+
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.75rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        /* Bus Illustration */
+        .bus-illustration {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 450px;
+        }
+
+        .animated-bus {
+            width: 320px;
+            height: 180px;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .bus-body {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+            border-radius: 30px 30px 15px 15px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 106, 78, 0.35);
+        }
+
+        .bus-roof {
+            width: 60%;
+            height: 28px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            border-radius: 18px 18px 0 0;
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bus-windshield {
+            width: 105px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .bus-windows {
+            display: flex;
+            gap: 15px;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+        }
+
+        .bus-window-small {
+            width: 42px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.28);
+            border-radius: 10px;
+            border: 3px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .bus-door {
+            width: 48px;
+            height: 82px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            position: absolute;
+            bottom: 10px;
+            left: 30px;
+            border: 3px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .bus-door::after {
+            content: '';
+            width: 2px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.35);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bus-side-windows {
+            display: flex;
+            gap: 10px;
+            position: absolute;
+            bottom: 30px;
+            right: 25px;
+        }
+
+        .bus-side-window {
+            width: 37px;
+            height: 47px;
+            background: rgba(255, 255, 255, 0.23);
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .bus-wheels {
+            position: absolute;
+            bottom: -20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .bus-wheel {
+            width: 52px;
+            height: 52px;
+            background: #374151;
+            border-radius: 50%;
+            border: 8px solid #1f2937;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            position: relative;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bus-wheel::after {
+            content: '';
+            width: 22px;
+            height: 22px;
+            background: #6b7280;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .bus-headlight {
+            width: 16px;
+            height: 16px;
+            background: #fbbf24;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 20px;
+            left: 15px;
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.7);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .bus-taillight {
+            width: 14px;
+            height: 14px;
+            background: #ef4444;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 20px;
+            right: 15px;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.7);
+        }
+
+        .destination-sign {
+            position: absolute;
+            top: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            color: var(--primary);
+            padding: 0.4rem 1.1rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .road {
+            position: absolute;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 450px;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #94a3b8 0px,
+                #94a3b8 45px,
+                transparent 45px,
+                transparent 65px
+            );
+            border-radius: 4px;
+        }
+
+        /* ==================== STATS SECTION ==================== */
+        .stats {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .stats-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* ==================== SECTION COMMON ==================== */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 4.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.25rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ==================== FEATURES SECTION ==================== */
+        .features {
+            background: var(--bg-secondary);
+        }
+
+        .features-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.875rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* ==================== HOW IT WORKS ==================== */
+        .how-it-works {
+            background: white;
+        }
+
+        .steps-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 85px;
+            height: 85px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.25rem;
+            font-weight: 900;
+            margin: 0 auto 1.75rem;
+            box-shadow: 0 10px 25px rgba(0, 106, 78, 0.35);
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.875rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials {
+            background: var(--bg-secondary);
+        }
+
+        .testimonials-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2.75rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .author-avatar {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .author-info h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.3rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .author-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ==================== PRICING ==================== */
+        .pricing {
+            background: white;
+        }
+
+        .pricing-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 106, 78, 0.25);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            border-width: 4px;
+            background: linear-gradient(135deg, #e8f5f1 0%, white 100%);
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 106, 78, 0.25);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--secondary) 0%, #b91c1c 100%);
+            color: white;
+            padding: 0.6rem 1.75rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            box-shadow: 0 6px 16px rgba(220, 20, 60, 0.35);
+        }
+
+        .pricing-card .plan-name {
+            font-size: 1.75rem;
+            font-weight: 900;
+            margin-bottom: 1.25rem;
+            color: var(--text);
+        }
+
+        .pricing-card .price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .pricing-card .period {
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        /* ==================== FAQ ==================== */
+        .faq {
+            background: var(--bg-secondary);
+        }
+
+        .faq-container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 16px;
+            padding: 2.25rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .faq-question {
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text);
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            margin-top: 1.5rem;
+            display: none;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-toggle {
+            font-size: 2rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+            font-weight: 300;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        /* ==================== FINAL CTA ==================== */
+        .final-cta {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .final-cta h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.75rem;
+            line-height: 1.2;
+        }
+
+        .final-cta p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .final-cta .btn {
+            background: white;
+            color: var(--primary);
+            margin: 0 0.6rem;
+            font-size: 1.1rem;
+            padding: 1.1rem 2.25rem;
+        }
+
+        .final-cta .btn:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .final-cta .btn-secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .final-cta .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 4.5rem 2rem 2.5rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .footer-section p {
+            color: #9ca3af;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.875rem;
+        }
+
+        .footer-section a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 2.5rem;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 1.05rem;
+        }
+
+        /* ==================== SCROLL TO TOP ==================== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 6px 20px rgba(0, 106, 78, 0.35);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 106, 78, 0.45);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .bus-illustration {
+                height: 350px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .features-grid,
+            .testimonials-grid,
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-link {
+                display: none;
+            }
+
+            .hero {
+                padding: 5rem 1.5rem 4rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .bus-illustration {
+                display: none;
+            }
+
+            .stats-container,
+            .features-grid,
+            .steps-container,
+            .testimonials-grid,
+            .pricing-grid,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2.25rem;
+            }
+
+            .section-header p {
+                font-size: 1.1rem;
+            }
+
+            .final-cta h2 {
+                font-size: 2.5rem;
+            }
+
+            .final-cta p {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 1rem 1.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.85rem;
+            }
+
+            .stat-number {
+                font-size: 2.75rem;
+            }
+
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+
+            .scroll-to-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToTop()">
+                <span data-en="🚌 Pothik" data-bn="🚌 পথিক">🚌 Pothik</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link" data-en="Features" data-bn="বৈশিষ্ট্য">Features</a>
+                <a href="#pricing" class="nav-link" data-en="Pricing" data-bn="মূল্য">Pricing</a>
+                <a href="#testimonials" class="nav-link" data-en="Testimonials" data-bn="প্রশংসাপত্র">Testimonials</a>
+                <a href="#faq" class="nav-link" data-en="FAQ" data-bn="FAQ">FAQ</a>
+                <a href="admin-login.html" class="nav-link" data-en="Login" data-bn="লগইন">Login</a>
+                <button class="lang-toggle" onclick="toggleLanguage()">
+                    <span id="lang-icon">🇬🇧</span>
+                    <span id="lang-text" data-en="English" data-bn="বাংলা">English</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="badge" data-en="🇧🇩 Made in Bangladesh" data-bn="🇧🇩 বাংলাদেশে তৈরি">🇧🇩 Made in Bangladesh</div>
+                <h1>
+                    <span data-en="Transform Your Bus Operations with " data-bn="পথিক দিয়ে আপনার বাস পরিচালনা ">Transform Your Bus Operations with </span>
+                    <span class="highlight" data-en="Pothik" data-bn="রূপান্তরিত করুন">Pothik</span>
+                </h1>
+                <p data-en="Bangladesh's leading SaaS platform for bus operators. Automate bookings, manage agents, track revenue, and grow your business effortlessly."
+                   data-bn="বাস অপারেটরদের জন্য বাংলাদেশের শীর্ষস্থানীয় SaaS প্ল্যাটফর্ম। বুকিং স্বয়ংক্রিয় করুন, এজেন্ট পরিচালনা করুন, রাজস্ব ট্র্যাক করুন এবং আপনার ব্যবসা সহজে বৃদ্ধি করুন।">
+                    Bangladesh's leading SaaS platform for bus operators. Automate bookings, manage agents, track revenue, and grow your business effortlessly.
+                </p>
+                <div class="hero-buttons" style="justify-content: center;">
+                    <a href="demo.html" class="btn btn-demo" style="font-size: 1.1rem; padding: 1.1rem 2.5rem;" data-en="🚌 See Live Demo" data-bn="🚌 লাইভ ডেমো দেখুন">🚌 See Live Demo</a>
+                </div>
+            </div>
+
+            <!-- Animated Bus Illustration -->
+            <div class="bus-illustration">
+                <div class="animated-bus">
+                    <div class="bus-roof"></div>
+                    <div class="bus-body">
+                        <div class="destination-sign" data-en="DHAKA - CHITTAGONG" data-bn="ঢাকা - চট্টগ্রাম">DHAKA - CHITTAGONG</div>
+                        <div class="bus-windshield"></div>
+                        <div class="bus-windows">
+                            <div class="bus-window-small"></div>
+                            <div class="bus-window-small"></div>
+                        </div>
+                        <div class="bus-door"></div>
+                        <div class="bus-side-windows">
+                            <div class="bus-side-window"></div>
+                            <div class="bus-side-window"></div>
+                            <div class="bus-side-window"></div>
+                        </div>
+                        <div class="bus-headlight"></div>
+                        <div class="bus-taillight"></div>
+                    </div>
+                    <div class="bus-wheels">
+                        <div class="bus-wheel"></div>
+                        <div class="bus-wheel"></div>
+                    </div>
+                </div>
+                <div class="road"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" data-en="25,000+" data-bn="২৫,০০০+">25,000+</div>
+                <div class="stat-label" data-en="Buses in Bangladesh" data-bn="বাংলাদেশে বাস">Buses in Bangladesh</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-en="60-70%" data-bn="৬০-৭০%">60-70%</div>
+                <div class="stat-label" data-en="Still Manual" data-bn="এখনও ম্যানুয়াল">Still Manual</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-en="৳50Cr+" data-bn="৳৫০ কোটি+">৳50Cr+</div>
+                <div class="stat-label" data-en="Market Opportunity" data-bn="বাজার সুযোগ">Market Opportunity</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-en="10M+" data-bn="১০M+">10M+</div>
+                <div class="stat-label" data-en="Daily Passengers" data-bn="দৈনিক যাত্রী">Daily Passengers</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section features">
+        <div class="section-header">
+            <h2 data-en="Everything You Need to Run Your Bus Business" data-bn="আপনার বাস ব্যবসা পরিচালনার জন্য সবকিছু">Everything You Need to Run Your Bus Business</h2>
+            <p data-en="Powerful features designed specifically for bus operators in Bangladesh" data-bn="বাংলাদেশের বাস অপারেটরদের জন্য বিশেষভাবে ডিজাইন করা শক্তিশালী বৈশিষ্ট্য">Powerful features designed specifically for bus operators in Bangladesh</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🎫</span>
+                <h3 data-en="Online Booking" data-bn="অনলাইন বুকিং">Online Booking</h3>
+                <p data-en="Let customers book tickets 24/7 from any device" data-bn="গ্রাহকরা যেকোনো ডিভাইস থেকে ২৪/৭ টিকিট বুক করতে পারেন">Let customers book tickets 24/7 from any device</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🤝</span>
+                <h3 data-en="Agent Network" data-bn="এজেন্ট নেটওয়ার্ক">Agent Network</h3>
+                <p data-en="Empower ticket agents with their own portal" data-bn="টিকিট এজেন্টদের নিজস্ব পোর্টাল দিয়ে ক্ষমতায়ন করুন">Empower ticket agents with their own portal</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💰</span>
+                <h3 data-en="Revenue Analytics" data-bn="রাজস্ব বিশ্লেষণ">Revenue Analytics</h3>
+                <p data-en="Real-time dashboards showing bookings and revenue" data-bn="বুকিং এবং রাজস্ব দেখানো রিয়েল-টাইম ড্যাশবোর্ড">Real-time dashboards showing bookings and revenue</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🚌</span>
+                <h3 data-en="Fleet Management" data-bn="ফ্লিট ম্যানেজমেন্ট">Fleet Management</h3>
+                <p data-en="Manage buses, routes, and schedules from one dashboard" data-bn="এক ড্যাশবোর্ড থেকে বাস, রুট এবং সময়সূচী পরিচালনা করুন">Manage buses, routes, and schedules from one dashboard</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💳</span>
+                <h3 data-en="Payment Gateway" data-bn="পেমেন্ট গেটওয়ে">Payment Gateway</h3>
+                <p data-en="Accept bKash, Nagad, cards with SSL Commerz" data-bn="bKash, Nagad, কার্ড SSL Commerz দিয়ে গ্রহণ করুন">Accept bKash, Nagad, cards with SSL Commerz</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📱</span>
+                <h3 data-en="Mobile App" data-bn="মোবাইল অ্যাপ">Mobile App</h3>
+                <p data-en="PWA works on all devices seamlessly" data-bn="PWA সমস্ত ডিভাইসে নির্বিঘ্নে কাজ করে">PWA works on all devices seamlessly</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <h3 data-en="Reports & Insights" data-bn="রিপোর্ট এবং অন্তর্দৃষ্টি">Reports & Insights</h3>
+                <p data-en="Detailed reports on sales and routes" data-bn="বিক্রয় এবং রুটের বিস্তারিত রিপোর্ট">Detailed reports on sales and routes</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📧</span>
+                <h3 data-en="SMS & Email" data-bn="এসএমএস এবং ইমেল">SMS & Email</h3>
+                <p data-en="Automatic booking confirmations" data-bn="স্বয়ংক্রিয় বুকিং নিশ্চিতকরণ">Automatic booking confirmations</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <h3 data-en="Secure & Reliable" data-bn="নিরাপদ এবং নির্ভরযোগ্য">Secure & Reliable</h3>
+                <p data-en="Bank-level security, 99.9% uptime" data-bn="ব্যাংক-স্তরের নিরাপত্তা, ৯৯.৯% আপটাইম">Bank-level security, 99.9% uptime</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-it-works">
+        <div class="section-header">
+            <h2 data-en="How It Works" data-bn="এটি কীভাবে কাজ করে">How It Works</h2>
+            <p data-en="Get started in 4 simple steps - no technical knowledge required" data-bn="৪টি সহজ ধাপে শুরু করুন - কোনো প্রযুক্তিগত জ্ঞানের প্রয়োজন নেই">Get started in 4 simple steps - no technical knowledge required</p>
+        </div>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 data-en="Sign Up" data-bn="সাইন আপ করুন">Sign Up</h3>
+                <p data-en="Create your account in 2 minutes" data-bn="২ মিনিটে আপনার অ্যাকাউন্ট তৈরি করুন">Create your account in 2 minutes</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3 data-en="Setup Routes" data-bn="রুট সেটআপ">Setup Routes</h3>
+                <p data-en="Add buses, routes, and pricing" data-bn="বাস, রুট এবং মূল্য যোগ করুন">Add buses, routes, and pricing</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 data-en="Go Live" data-bn="লাইভ হন">Go Live</h3>
+                <p data-en="Start accepting bookings online" data-bn="অনলাইনে বুকিং গ্রহণ শুরু করুন">Start accepting bookings online</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3 data-en="Grow Business" data-bn="ব্যবসা বৃদ্ধি করুন">Grow Business</h3>
+                <p data-en="Use insights to optimize operations" data-bn="অপারেশন অপ্টিমাইজ করতে অন্তর্দৃষ্টি ব্যবহার করুন">Use insights to optimize operations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section testimonials">
+        <div class="section-header">
+            <h2 data-en="Trusted by Bus Operators Across Bangladesh" data-bn="বাংলাদেশ জুড়ে বাস অপারেটরদের বিশ্বস্ত">Trusted by Bus Operators Across Bangladesh</h2>
+            <p data-en="See what our customers have to say" data-bn="আমাদের গ্রাহকরা কী বলেন দেখুন">See what our customers have to say</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-text" data-en="&quot;Pothik transformed our business. Online bookings increased 300% in 3 months.&quot;" data-bn="&quot;পথিক আমাদের ব্যবসা রূপান্তরিত করেছে। ৩ মাসে অনলাইন বুকিং ৩০০% বৃদ্ধি পেয়েছে।&quot;">
+                    "Pothik transformed our business. Online bookings increased 300% in 3 months."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MR</div>
+                    <div class="author-info">
+                        <h4 data-en="Md. Rashid Alam" data-bn="মোঃ রশিদ আলম">Md. Rashid Alam</h4>
+                        <p data-en="Green Line Paribahan" data-bn="গ্রীন লাইন পরিবহন">Green Line Paribahan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text" data-en="&quot;The agent network feature is brilliant. Game changer for us!&quot;" data-bn="&quot;এজেন্ট নেটওয়ার্ক বৈশিষ্ট্য দুর্দান্ত। আমাদের জন্য গেম চেঞ্জার!&quot;">
+                    "The agent network feature is brilliant. Game changer for us!"
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">KH</div>
+                    <div class="author-info">
+                        <h4 data-en="Kamal Hossain" data-bn="কামাল হোসেন">Kamal Hossain</h4>
+                        <p data-en="Shyamoli Paribahan" data-bn="শ্যামলী পরিবহন">Shyamoli Paribahan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text" data-en="&quot;Best investment we made. Revenue analytics help us daily.&quot;" data-bn="&quot;আমরা যে সেরা বিনিয়োগ করেছি। রাজস্ব বিশ্লেষণ আমাদের প্রতিদিন সাহায্য করে।&quot;">
+                    "Best investment we made. Revenue analytics help us daily."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SA</div>
+                    <div class="author-info">
+                        <h4 data-en="Shahana Akhter" data-bn="শাহানা আক্তার">Shahana Akhter</h4>
+                        <p data-en="Hanif Enterprise" data-bn="হানিফ এন্টারপ্রাইজ">Hanif Enterprise</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section pricing">
+        <div class="section-header">
+            <h2 data-en="Simple, Transparent Pricing" data-bn="সহজ, স্বচ্ছ মূল্য নির্ধারণ">Simple, Transparent Pricing</h2>
+            <p data-en="Choose the plan that fits your business size" data-bn="আপনার ব্যবসার আকারের সাথে মানানসই পরিকল্পনা চয়ন করুন">Choose the plan that fits your business size</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-name" data-en="Starter" data-bn="স্টার্টার">Starter</div>
+                <div class="price" data-en="৳5,000" data-bn="৳৫,০০০">৳5,000</div>
+                <div class="period" data-en="per month" data-bn="প্রতি মাস">per month</div>
+                <ul class="pricing-features">
+                    <li data-en="Up to 5 buses" data-bn="৫টি পর্যন্ত বাস">Up to 5 buses</li>
+                    <li data-en="Unlimited bookings" data-bn="সীমাহীন বুকিং">Unlimited bookings</li>
+                    <li data-en="Basic analytics" data-bn="মৌলিক বিশ্লেষণ">Basic analytics</li>
+                    <li data-en="Email support" data-bn="ইমেল সহায়তা">Email support</li>
+                    <li data-en="Mobile app access" data-bn="মোবাইল অ্যাপ অ্যাক্সেস">Mobile app access</li>
+                </ul>
+                <a href="demo.html" class="btn btn-primary" data-en="Start Trial" data-bn="ট্রায়াল শুরু করুন">Start Trial</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="featured-badge" data-en="MOST POPULAR" data-bn="সবচেয়ে জনপ্রিয়">MOST POPULAR</div>
+                <div class="plan-name" data-en="Professional" data-bn="প্রফেশনাল">Professional</div>
+                <div class="price" data-en="৳12,000" data-bn="৳১২,০০০">৳12,000</div>
+                <div class="period" data-en="per month" data-bn="প্রতি মাস">per month</div>
+                <ul class="pricing-features">
+                    <li data-en="Up to 20 buses" data-bn="২০টি পর্যন্ত বাস">Up to 20 buses</li>
+                    <li data-en="Unlimited bookings" data-bn="সীমাহীন বুকিং">Unlimited bookings</li>
+                    <li data-en="Advanced analytics" data-bn="উন্নত বিশ্লেষণ">Advanced analytics</li>
+                    <li data-en="Priority support" data-bn="অগ্রাধিকার সহায়তা">Priority support</li>
+                    <li data-en="Agent network" data-bn="এজেন্ট নেটওয়ার্ক">Agent network</li>
+                    <li data-en="SMS notifications" data-bn="এসএমএস বিজ্ঞপ্তি">SMS notifications</li>
+                    <li data-en="Custom branding" data-bn="কাস্টম ব্র্যান্ডিং">Custom branding</li>
+                </ul>
+                <a href="demo.html" class="btn btn-primary" data-en="Start Trial" data-bn="ট্রায়াল শুরু করুন">Start Trial</a>
+            </div>
+            <div class="pricing-card">
+                <div class="plan-name" data-en="Enterprise" data-bn="এন্টারপ্রাইজ">Enterprise</div>
+                <div class="price" data-en="Custom" data-bn="কাস্টম">Custom</div>
+                <div class="period" data-en="pricing" data-bn="মূল্য">pricing</div>
+                <ul class="pricing-features">
+                    <li data-en="Unlimited buses" data-bn="সীমাহীন বাস">Unlimited buses</li>
+                    <li data-en="Unlimited bookings" data-bn="সীমাহীন বুকিং">Unlimited bookings</li>
+                    <li data-en="Enterprise analytics" data-bn="এন্টারপ্রাইজ বিশ্লেষণ">Enterprise analytics</li>
+                    <li data-en="24/7 phone support" data-bn="২৪/৭ ফোন সহায়তা">24/7 phone support</li>
+                    <li data-en="Unlimited agents" data-bn="সীমাহীন এজেন্ট">Unlimited agents</li>
+                    <li data-en="White label solution" data-bn="হোয়াইট লেবেল সমাধান">White label solution</li>
+                    <li data-en="API access" data-bn="API অ্যাক্সেস">API access</li>
+                    <li data-en="Dedicated manager" data-bn="ডেডিকেটেড ম্যানেজার">Dedicated manager</li>
+                </ul>
+                <a href="demo.html" class="btn btn-primary" data-en="Contact Sales" data-bn="সেলসের সাথে যোগাযোগ">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq">
+        <div class="section-header">
+            <h2 data-en="Frequently Asked Questions" data-bn="প্রায়শই জিজ্ঞাসিত প্রশ্ন">Frequently Asked Questions</h2>
+            <p data-en="Everything you need to know about Pothik" data-bn="পথিক সম্পর্কে আপনার জানা দরকার সবকিছু">Everything you need to know about Pothik</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span data-en="How long is the free trial?" data-bn="ফ্রি ট্রায়াল কতদিনের?">How long is the free trial?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer" data-en="14 days with full access. No credit card required." data-bn="পূর্ণ অ্যাক্সেস সহ ১৪ দিন। কোনো ক্রেডিট কার্ডের প্রয়োজন নেই।">
+                    14 days with full access. No credit card required.
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span data-en="Can I cancel anytime?" data-bn="আমি কি যেকোনো সময় বাতিল করতে পারি?">Can I cancel anytime?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer" data-en="Yes! Cancel anytime with no fees." data-bn="হ্যাঁ! কোনো ফি ছাড়াই যেকোনো সময় বাতিল করুন।">
+                    Yes! Cancel anytime with no fees.
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span data-en="Do you provide training?" data-bn="আপনি কি প্রশিক্ষণ প্রদান করেন?">Do you provide training?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer" data-en="Yes, comprehensive onboarding and training included." data-bn="হ্যাঁ, বিস্তৃত অনবোর্ডিং এবং প্রশিক্ষণ অন্তর্ভুক্ত।">
+                    Yes, comprehensive onboarding and training included.
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span data-en="What payment methods do you accept?" data-bn="আপনি কোন পেমেন্ট পদ্ধতি গ্রহণ করেন?">What payment methods do you accept?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer" data-en="Bank transfer, bKash, Nagad, credit/debit cards." data-bn="ব্যাংক ট্রান্সফার, bKash, Nagad, ক্রেডিট/ডেবিট কার্ড।">
+                    Bank transfer, bKash, Nagad, credit/debit cards.
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span data-en="Is my data secure?" data-bn="আমার ডেটা কি নিরাপদ?">Is my data secure?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer" data-en="Bank-level encryption, daily backups. Always safe." data-bn="ব্যাংক-স্তরের এনক্রিপশন, দৈনিক ব্যাকআপ। সর্বদা নিরাপদ।">
+                    Bank-level encryption, daily backups. Always safe.
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span data-en="Can I migrate existing data?" data-bn="আমি কি বিদ্যমান ডেটা স্থানান্তর করতে পারি?">Can I migrate existing data?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer" data-en="Yes, we help migrate at no extra cost." data-bn="হ্যাঁ, আমরা কোনো অতিরিক্ত খরচ ছাড়াই স্থানান্তর করতে সাহায্য করি।">
+                    Yes, we help migrate at no extra cost.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="final-cta-content">
+            <h2 data-en="Ready to Transform Your Bus Business?" data-bn="আপনার বাস ব্যবসা রূপান্তরিত করতে প্রস্তুত?">Ready to Transform Your Bus Business?</h2>
+            <p data-en="Join hundreds of bus operators using Pothik. Start free trial today." data-bn="পথিক ব্যবহার করা শত শত বাস অপারেটরদের সাথে যোগ দিন। আজই ফ্রি ট্রায়াল শুরু করুন।">Join hundreds of bus operators using Pothik. Start free trial today.</p>
+            <div style="margin-top: 2rem;">
+                <a href="demo.html" class="btn" data-en="Start Free Trial" data-bn="ফ্রি ট্রায়াল শুরু করুন">Start Free Trial</a>
+                <a href="demo.html" class="btn btn-secondary" data-en="Schedule Demo" data-bn="ডেমো বুক করুন">Schedule Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3 data-en="Pothik" data-bn="পথিক">Pothik</h3>
+                <p data-en="Bangladesh's leading bus management platform" data-bn="বাংলাদেশের শীর্ষস্থানীয় বাস ম্যানেজমেন্ট প্ল্যাটফর্ম">Bangladesh's leading bus management platform</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Product" data-bn="পণ্য">Product</h3>
+                <ul>
+                    <li><a href="#features" data-en="Features" data-bn="বৈশিষ্ট্য">Features</a></li>
+                    <li><a href="#pricing" data-en="Pricing" data-bn="মূল্য">Pricing</a></li>
+                    <li><a href="demo.html" data-en="Demo" data-bn="ডেমো">Demo</a></li>
+                    <li><a href="admin-login.html" data-en="Login" data-bn="লগইন">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Company" data-bn="কোম্পানি">Company</h3>
+                <ul>
+                    <li><a href="#" data-en="About Us" data-bn="আমাদের সম্পর্কে">About Us</a></li>
+                    <li><a href="#" data-en="Contact" data-bn="যোগাযোগ">Contact</a></li>
+                    <li><a href="#" data-en="Careers" data-bn="ক্যারিয়ার">Careers</a></li>
+                    <li><a href="#" data-en="Blog" data-bn="ব্লগ">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Legal" data-bn="আইনি">Legal</h3>
+                <ul>
+                    <li><a href="#" data-en="Privacy Policy" data-bn="গোপনীয়তা নীতি">Privacy Policy</a></li>
+                    <li><a href="#" data-en="Terms of Service" data-bn="সেবার শর্তাবলী">Terms of Service</a></li>
+                    <li><a href="#" data-en="Refund Policy" data-bn="রিফান্ড নীতি">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-en="© 2025 Pothik. All rights reserved. Made with ❤️ in Bangladesh" data-bn="© ২০২৫ পথিক। সর্বস্বত্ব সংরক্ষিত। বাংলাদেশে ❤️ দিয়ে তৈরি">© 2025 Pothik. All rights reserved. Made with ❤️ in Bangladesh</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // ==================== LANGUAGE TOGGLE ====================
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('language') || 'en';
+            const newLang = currentLang === 'en' ? 'bn' : 'en';
+            localStorage.setItem('language', newLang);
+
+            // Update all elements with translations
+            document.querySelectorAll('[data-en][data-bn]').forEach(el => {
+                const text = el.getAttribute(`data-${newLang}`);
+                if (el.tagName === 'INPUT' || el.tagName === 'BUTTON') {
+                    el.value = text;
+                } else {
+                    el.innerHTML = text;
+                }
+            });
+
+            // Update body class for font switching
+            document.body.classList.toggle('bn', newLang === 'bn');
+
+            // Update language toggle button
+            const langIcon = document.getElementById('lang-icon');
+            const langText = document.getElementById('lang-text');
+            if (newLang === 'bn') {
+                langIcon.textContent = '🇧🇩';
+                langText.textContent = 'বাংলা';
+            } else {
+                langIcon.textContent = '🇬🇧';
+                langText.textContent = 'English';
+            }
+        }
+
+        // Initialize language on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('language');
+            if (savedLang === 'bn') {
+                toggleLanguage();
+            }
+        });
+
+        // ==================== NAVBAR SCROLL EFFECT ====================
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollToTop = document.getElementById('scrollToTop');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Show/hide scroll to top button
+            if (window.scrollY > 500) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+        });
+
+        // ==================== SMOOTH SCROLL ====================
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ==================== FAQ ACCORDION ====================
+        function toggleFaq(element) {
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== element && item.classList.contains('active')) {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Toggle current FAQ
+            element.classList.toggle('active');
+        }
+
+        // ==================== ANIMATED COUNTER (Stats) ====================
+        function animateCounter(element) {
+            const target = element.getAttribute('data-en');
+            const isPercent = target.includes('%');
+            const isCurrency = target.includes('৳');
+            const isPlus = target.includes('+');
+
+            // Extract number
+            let num = target.replace(/[^\d.-]/g, '');
+            if (num.includes('-')) {
+                // Range like 60-70
+                const parts = num.split('-');
+                num = parts[1]; // Use the higher number
+            }
+
+            const finalNum = parseFloat(num);
+            const duration = 2000;
+            const steps = 60;
+            const increment = finalNum / steps;
+            let current = 0;
+
+            const counter = setInterval(() => {
+                current += increment;
+                if (current >= finalNum) {
+                    current = finalNum;
+                    clearInterval(counter);
+                }
+
+                let display = Math.floor(current).toLocaleString('en-US');
+                if (target.includes('-')) {
+                    const parts = target.match(/\d+/g);
+                    const ratio = current / finalNum;
+                    const firstNum = Math.floor(parseFloat(parts[0]) * ratio);
+                    display = `${firstNum}-${Math.floor(current)}`;
+                }
+
+                if (isCurrency) display = '৳' + display;
+                if (isPercent) display += '%';
+                if (isPlus) display += '+';
+
+                element.textContent = display;
+            }, duration / steps);
+        }
+
+        // Intersection Observer for stats animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(num => {
+                        setTimeout(() => animateCounter(num), 200);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // ==================== FADE IN ON SCROLL ====================
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Apply fade-in to cards
+        document.querySelectorAll('.feature-card, .testimonial-card, .pricing-card, .step').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            fadeObserver.observe(card);
+        });
+    </script>
+</body>
+</html>
